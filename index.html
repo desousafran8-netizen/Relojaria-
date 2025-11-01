@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Relojoaria Patoense</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>RELOJOARIA PATOENSE</h1>
+
+    <div class="menu">
+      <button onclick="abrirMenu(1)">📋 Cadastrar Cliente</button>
+      <button onclick="abrirMenu(2)">🧾 Nota Fiscal da Venda</button>
+    </div>
+
+    <!-- MENU 1 -->
+    <div id="menu1" class="conteudo">
+      <h2>Cadastro de Cliente</h2>
+      <form id="formCliente">
+        <label>Nome:</label>
+        <input type="text" id="nomeCliente" required>
+        <label>Endereço:</label>
+        <input type="text" id="enderecoCliente">
+        <label>Contato:</label>
+        <input type="text" id="contatoCliente">
+        <label>Nome do Produto:</label>
+        <input type="text" id="produtoCliente">
+        <label>Descrição:</label>
+        <textarea id="descricaoCliente"></textarea>
+        <button type="button" onclick="salvarCliente()">Salvar e Imprimir</button>
+      </form>
+    </div>
+
+    <!-- MENU 2 -->
+    <div id="menu2" class="conteudo">
+      <h2>Emitir Nota Fiscal</h2>
+      <form id="formNota">
+        <h3>1. DADOS DO EMITENTE (LOJA)</h3>
+        <p>Nome/Razão Social: Antonio Lopes da Silva</p>
+        <p>Nome Fantasia: Relojoaria Patoense</p>
+        <p>Endereço: Rua 7 de setembro, 72, Centro</p>
+        <p>Cidade/UF: São João dos Patos - MA</p>
+        <p>Telefone: (99)98120-2820</p>
+
+        <h3>2. DADOS DO CLIENTE</h3>
+        <label>Nome:</label>
+        <input type="text" id="nomeNota">
+        <label>CPF/CNPJ:</label>
+        <input type="text" id="cpfNota">
+        <label>Endereço:</label>
+        <input type="text" id="enderecoNota">
+        <label>Cidade/UF:</label>
+        <input type="text" id="cidadeNota">
+
+        <h3>3. PRODUTOS OU SERVIÇOS</h3>
+        <label>Quantidade:</label>
+        <input type="number" id="qtdNota" value="1">
+        <label>Descrição do Produto/Serviço:</label>
+        <input type="text" id="descNota">
+        <label>Valor Unitário (R$):</label>
+        <input type="number" id="valorNota" step="0.01">
+        <label>Valor Total (R$):</label>
+        <input type="number" id="totalNota" step="0.01">
+
+        <h3>4. PAGAMENTO</h3>
+        <label>Forma de pagamento:</label>
+        <input type="text" id="pagamentoNota" value="pix">
+        <label>Data da venda:</label>
+        <input type="date" id="dataNota">
+        <label>Hora:</label>
+        <input type="time" id="horaNota">
+
+        <h3>5. OBSERVAÇÕES / INFORMAÇÕES COMPLEMENTARES</h3>
+        <textarea id="obsNota" placeholder="Observações..."></textarea>
+        <p>Assinatura do responsável: ___________________________</p>
+
+        <button type="button" onclick="imprimirNota()">Salvar e Imprimir Nota</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
